@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: taskflow-client
+    env: static
+    region: oregon
+    buildCommand: npm install && npm run build
+    outputDirectory: dist
+    plan: free
+    routes:
+      - type: rewrite
+        source: /.*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://taskflow-server.onrender.com
